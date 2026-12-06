@@ -9,7 +9,7 @@ from beeai_framework.backend import ChatModel
 from beeai_framework.emitter import EventMeta
 from beeai_framework.errors import FrameworkError
 from beeai_framework.memory import TokenMemory
-from beeai_framework.tools.search.duckduckgo import DuckDuckGoSearchTool
+from beeai_framework.tools.search.wikipedia import WikipediaTool
 from beeai_framework.tools.weather import OpenMeteoTool
 from dotenv import load_dotenv
 
@@ -20,7 +20,7 @@ load_dotenv()
 
 async def main() -> None:
     llm = ChatModel.from_name(os.getenv("LLM_CHAT_MODEL_NAME", "ollama:granite3.3:8b"))
-    agent = RequirementAgent(llm=llm, tools=[DuckDuckGoSearchTool(), OpenMeteoTool()], memory=TokenMemory(llm))
+    agent = RequirementAgent(llm=llm, tools=[WikipediaTool(), OpenMeteoTool()], memory=TokenMemory(llm))
 
     reader = ConsoleReader({"fallback": "What is the current weather in Las Vegas?"})
 
