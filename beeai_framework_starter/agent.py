@@ -8,7 +8,7 @@ from beeai_framework.agents.requirement.requirements.conditional import Conditio
 from beeai_framework.backend import ChatModel
 from beeai_framework.errors import FrameworkError
 from beeai_framework.middleware.trajectory import GlobalTrajectoryMiddleware
-from beeai_framework.tools.search.duckduckgo import DuckDuckGoSearchTool
+from beeai_framework.tools.search.wikipedia import WikipediaTool
 from beeai_framework.tools.think import ThinkTool
 from beeai_framework.tools.tool import Tool
 from beeai_framework.tools.weather import OpenMeteoTool
@@ -22,13 +22,11 @@ load_dotenv()
 async def main() -> None:
     agent = RequirementAgent(
         llm=ChatModel.from_name(os.getenv("LLM_CHAT_MODEL_NAME", "ollama:granite3.3:8b")),
-        tools=[ThinkTool(), OpenMeteoTool(), DuckDuckGoSearchTool()],
-        instructions="Plan activities for a given destination based on current weather and events.",
+        tools=[ThinkTool(), OpenMeteoTool(), WikipediaTool()],
+        instructions="Plan activities for a given destination based on the current weather and its Wikipedia page.",
         requirements=[
             ConditionalRequirement(ThinkTool, force_at_step=1, max_invocations=3),
-            ConditionalRequirement(
-                DuckDuckGoSearchTool, only_after=[OpenMeteoTool], min_invocations=1, max_invocations=2
-            ),
+            ConditionalRequirement(WikipediaTool, only_after=[OpenMeteoTool], min_invocations=1, max_invocations=2),
         ],
         # Log intermediate steps to the console
         middlewares=[GlobalTrajectoryMiddleware(included=[Tool])],

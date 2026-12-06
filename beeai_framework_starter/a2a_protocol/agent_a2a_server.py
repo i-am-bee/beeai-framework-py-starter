@@ -16,6 +16,8 @@ def main() -> None:
         llm=ChatModel.from_name("ollama:granite3.3:8b"),
         tools=[DuckDuckGoSearchTool(), OpenMeteoTool()],
         memory=UnconstrainedMemory(),
+        name="WeatherAgent",
+        description="Answers questions about the weather and searches the web.",
         middlewares=[GlobalTrajectoryMiddleware(included=[ChatModel])],
     )
 
