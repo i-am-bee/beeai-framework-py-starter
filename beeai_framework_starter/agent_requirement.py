@@ -4,7 +4,7 @@ from beeai_framework.agents.requirement import RequirementAgent
 from beeai_framework.agents.requirement.requirements.conditional import ConditionalRequirement
 from beeai_framework.backend import ChatModel
 from beeai_framework.middleware.trajectory import GlobalTrajectoryMiddleware
-from beeai_framework.tools.search.duckduckgo import DuckDuckGoSearchTool
+from beeai_framework.tools.search.wikipedia import WikipediaTool
 from beeai_framework.tools.think import ThinkTool
 from beeai_framework.tools.weather import OpenMeteoTool
 
@@ -12,11 +12,11 @@ from beeai_framework.tools.weather import OpenMeteoTool
 async def main() -> None:
     agent = RequirementAgent(
         llm=ChatModel.from_name("ollama:granite3.3:8b"),
-        tools=[ThinkTool(), OpenMeteoTool(), DuckDuckGoSearchTool()],
-        instructions="Plan activities for a given destination based on current weather and events.",
+        tools=[ThinkTool(), OpenMeteoTool(), WikipediaTool()],
+        instructions="Plan activities for a given destination based on the current weather and its Wikipedia page.",
         requirements=[
             ConditionalRequirement(ThinkTool, force_at_step=1),
-            ConditionalRequirement(DuckDuckGoSearchTool, only_after=[OpenMeteoTool], min_invocations=1),
+            ConditionalRequirement(WikipediaTool, only_after=[OpenMeteoTool], min_invocations=1),
         ],
     )
 
